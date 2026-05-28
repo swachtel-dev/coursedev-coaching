@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Dev with Claude Code: Coaching Notes on An's Comparative Advantage Set</title>
+<style>
+  :root{
+    --ink:#1c1917; --muted:#57534e; --bg:#faf9f6; --card:#ffffff;
+    --teal:#115e59; --teal-d:#0c4a45; --amber:#9a5b0a; --amber-bg:#fdf6ec;
+    --green:#15803d; --green-bg:#f0f7f0; --line:#e7e3da; --blue:#1d4ed8;
+    --mx:#9a3412;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  .skip-link{
+    position:absolute; left:8px; top:-48px; background:var(--teal); color:#fff;
+    padding:10px 16px; border-radius:0 0 8px 8px; z-index:50; transition:top .15s;
+  }
+  .skip-link:focus{top:0}
+  :focus-visible{outline:3px solid var(--blue); outline-offset:2px; border-radius:4px}
+  .wrap{max-width:920px; margin:0 auto; padding:0 20px}
+  header.hero{
+    background:linear-gradient(135deg,var(--teal),var(--teal-d)); color:#fff;
+    padding:48px 0 40px;
+  }
+  header.hero .wrap{padding-top:0}
+  .kicker{
+    text-transform:uppercase; letter-spacing:.08em; font-size:.78rem; font-weight:700;
+    color:#a7f3d0; margin:0 0 10px;
+  }
+  h1{font-size:2rem; line-height:1.2; margin:0 0 14px}
+  .lede{font-size:1.1rem; max-width:62ch; margin:0; color:#ecfdf5}
+  nav.toc{background:var(--card); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:20}
+  nav.toc ul{list-style:none; display:flex; flex-wrap:wrap; gap:4px; margin:0; padding:8px 20px; max-width:920px; margin-inline:auto}
+  nav.toc a{display:inline-block; padding:8px 12px; text-decoration:none; color:var(--teal-d); font-weight:600; font-size:.92rem; border-radius:6px; min-height:24px}
+  nav.toc a:hover{background:var(--amber-bg); text-decoration:underline}
+  main{padding:8px 0 40px}
+  section{margin:40px 0}
+  h2{font-size:1.5rem; margin:0 0 6px; color:var(--teal-d)}
+  h3{font-size:1.12rem; margin:22px 0 8px}
+  .sub{color:var(--muted); margin:0 0 18px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; box-shadow:0 1px 3px rgba(20,20,20,.04)}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}}
+  label{display:block; font-weight:600; font-size:.9rem; margin:0 0 4px}
+  input[type=number]{width:100%; padding:9px 10px; font-size:1rem; border:1px solid #cfcabd; border-radius:8px; background:#fff}
+  fieldset{border:1px solid var(--line); border-radius:12px; padding:14px 16px 16px; margin:0}
+  legend{font-weight:700; padding:0 8px; color:var(--teal-d)}
+  .country-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px 16px}
+  table{border-collapse:collapse; width:100%; margin:6px 0 0; font-size:.95rem}
+  caption{text-align:left; font-weight:600; margin-bottom:6px; color:var(--muted)}
+  th,td{border:1px solid var(--line); padding:8px 10px; text-align:left}
+  th[scope=col]{background:var(--amber-bg)}
+  .result-num{font-variant-numeric:tabular-nums; font-weight:700; color:var(--teal-d)}
+  .pill{display:inline-block; padding:2px 9px; border-radius:999px; font-size:.82rem; font-weight:700; border:1px solid}
+  .pill.us{background:#eef6ff; color:#1e3a8a; border-color:#bcd4ff}
+  .pill.mx{background:#fdf0e9; color:var(--mx); border-color:#f4c7b0}
+  .summary-box{background:var(--amber-bg); border:1px solid #f0dcb8; border-radius:12px; padding:16px 18px; margin-top:18px}
+  .summary-box p{margin:.4em 0}
+  canvas{display:block; width:100%; height:auto; background:#fff; border:1px solid var(--line); border-radius:10px}
+  figure{margin:0}
+  figcaption{font-size:.88rem; color:var(--muted); margin-top:8px}
+  .legend-row{display:flex; gap:18px; flex-wrap:wrap; font-size:.9rem; margin:10px 0 0}
+  .legend-row span{display:inline-flex; align-items:center; gap:8px}
+  .swatch{width:26px; height:0; border-top-width:3px; border-top-style:solid; display:inline-block}
+  details.fb{background:var(--card); border:1px solid var(--line); border-radius:12px; margin:0 0 12px; overflow:hidden}
+  details.fb>summary{cursor:pointer; padding:16px 18px; font-weight:700; font-size:1.05rem; list-style:none; display:flex; align-items:center; gap:10px; min-height:24px}
+  details.fb>summary::-webkit-details-marker{display:none}
+  details.fb>summary .chev{margin-left:auto; transition:transform .2s; color:var(--muted)}
+  details.fb[open]>summary .chev{transform:rotate(90deg)}
+  details.fb .body{padding:0 18px 18px}
+  .tag{font-size:.75rem; font-weight:700; padding:2px 8px; border-radius:6px; text-transform:uppercase; letter-spacing:.03em}
+  .tag.win{background:var(--green-bg); color:var(--green); border:1px solid #bfe0c4}
+  .tag.conv{background:#eef6ff; color:#1e40af; border:1px solid #c3d8ff}
+  .tag.voice{background:var(--amber-bg); color:var(--amber); border:1px solid #f0dcb8}
+  .tag.next{background:#f5f0fb; color:#6d28d9; border:1px solid #ddd0f3}
+  ul.clean{margin:10px 0; padding-left:22px}
+  ul.clean li{margin:7px 0}
+  .compare h4{margin:0 0 6px; font-size:1rem}
+  .compare .col{border-radius:10px; padding:14px}
+  .compare .hers{background:#fbfaf7; border:1px solid var(--line)}
+  .compare .house{background:var(--green-bg); border:1px solid #bfe0c4}
+  .compare ol{margin:8px 0 0; padding-left:20px; font-size:.93rem}
+  .compare li{margin:5px 0}
+  .strike{color:var(--muted); text-decoration:line-through}
+  textarea{width:100%; min-height:90px; padding:10px 12px; font-size:1rem; border:1px solid #cfcabd; border-radius:8px; font-family:inherit; resize:vertical}
+  button.btn{background:var(--teal); color:#fff; border:0; padding:10px 16px; font-size:.95rem; font-weight:700; border-radius:8px; cursor:pointer; min-height:24px}
+  button.btn:hover{background:var(--teal-d)}
+  .checker-out{margin-top:14px}
+  .flag{background:var(--amber-bg); border-left:4px solid var(--amber); padding:8px 12px; border-radius:0 8px 8px 0; margin:8px 0; font-size:.92rem}
+  .ok{background:var(--green-bg); border-left:4px solid var(--green); padding:8px 12px; border-radius:0 8px 8px 0; margin:8px 0; font-size:.92rem}
+  code{background:#f1efe9; padding:1px 5px; border-radius:4px; font-size:.9em}
+  footer{border-top:1px solid var(--line); padding:26px 0; color:var(--muted); font-size:.9rem}
+  .note{font-size:.86rem; color:var(--muted)}
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Course Dev with Claude Code</p>
+    <h1>Your comparative advantage set, with a few notes and a live demo</h1>
+    <p class="lede">Hi An. Samuel shared your Unit 2 problem set. The economics is solid and every number checks out, so most of this is about Rize house conventions rather than the teaching. Here is a quick tour, plus a working tool built from your own scenario to show one thing Claude Code can do with a set like yours.</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="On this page">
+  <ul>
+    <li><a href="#explorer">Live explorer</a></li>
+    <li><a href="#structure">Two ways to build it</a></li>
+    <li><a href="#feedback">Notes on the set</a></li>
+    <li><a href="#voice">House-voice checker</a></li>
+  </ul>
+</nav>
+
+<main id="main-content">
+<div class="wrap">
+
+  <section id="explorer">
+    <h2>A live comparative advantage explorer</h2>
+    <p class="sub">This is built straight from your Section A scenario. Change any number and everything recomputes: opportunity costs, who has the advantage, the terms-of-trade range, and both production possibility frontiers. The defaults are exactly your US and Mexico figures.</p>
+
+    <div class="card">
+      <div class="grid2">
+        <fieldset>
+          <legend><span class="pill us">United States</span></legend>
+          <div class="country-grid">
+            <div>
+              <label for="usAuto">Hours per auto</label>
+              <input type="number" id="usAuto" value="4" min="0.1" step="0.1" inputmode="decimal">
+            </div>
+            <div>
+              <label for="usAvo">Hours per lb of avocados</label>
+              <input type="number" id="usAvo" value="1" min="0.1" step="0.1" inputmode="decimal">
+            </div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span class="pill mx">Mexico</span></legend>
+          <div class="country-grid">
+            <div>
+              <label for="mxAuto">Hours per auto</label>
+              <input type="number" id="mxAuto" value="12" min="0.1" step="0.1" inputmode="decimal">
+            </div>
+            <div>
+              <label for="mxAvo">Hours per lb of avocados</label>
+              <input type="number" id="mxAvo" value="2" min="0.1" step="0.1" inputmode="decimal">
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div style="margin-top:16px; max-width:280px">
+        <label for="hours">Labor-hours per week (each country)</label>
+        <input type="number" id="hours" value="240" min="1" step="1" inputmode="numeric">
+      </div>
+
+      <table>
+        <caption>Opportunity costs (computed live)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Country</th>
+            <th scope="col">Cost of 1 auto</th>
+            <th scope="col">Cost of 1 lb avocados</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span class="pill us">US</span></th>
+            <td><span class="result-num" id="ocUSauto">–</span> lb avocados</td>
+            <td><span class="result-num" id="ocUSavo">–</span> autos</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="pill mx">Mexico</span></th>
+            <td><span class="result-num" id="ocMXauto">–</span> lb avocados</td>
+            <td><span class="result-num" id="ocMXavo">–</span> autos</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="summary-box" id="verdict" aria-live="polite">
+        <p>Adjust a value above to see the trade verdict.</p>
+      </div>
+
+      <h3>Production possibility frontiers</h3>
+      <figure>
+        <canvas id="ppf" width="840" height="460" aria-hidden="true"></canvas>
+        <figcaption id="ppfCaption">
+          Each line is a country's autarky PPF, with autos on the horizontal axis and pounds of avocados on the vertical axis. The full numeric endpoints are listed in the trade verdict above and described for screen readers.
+        </figcaption>
+        <p class="sr-only" id="ppfSR"></p>
+      </figure>
+      <div class="legend-row" aria-hidden="true">
+        <span><span class="swatch" style="border-top-color:#1d4ed8"></span> United States (solid)</span>
+        <span><span class="swatch" style="border-top-color:#9a3412; border-top-style:dashed"></span> Mexico (dashed)</span>
+      </div>
+    </div>
+    <p class="note">Why this matters as a teaching tool: a student who drags the Mexico avocado number from 2 down to below 0.33 watches the comparative advantage flip, which is the single hardest intuition in the unit. A static PDF cannot do that. A page like this can live on the unit's supplementary page next to your set.</p>
+  </section>
+
+  <section id="structure">
+    <h2>Two ways to build the same set</h2>
+    <p class="sub">Your set and the in-place Microeconomics set teach the identical move. The main difference is what goes in the problem-set document versus what lives on the assignment page in the LMS. At Rize the PS document is just the problems; the framing, instructions, and submission steps live on the wrapper. Here is the structural diff.</p>
+    <div class="card compare">
+      <div class="grid2">
+        <div class="col hers">
+          <h4>Your set, as written</h4>
+          <ol>
+            <li>Primary resource line</li>
+            <li>Instructions box (show work, MCQ format, submit as PDF, partial credit)</li>
+            <li>"This Week's Methodology" explainer</li>
+            <li>Shared scenario + table</li>
+            <li>Section A intro, then Problems 1 to 3</li>
+            <li>Section B intro, then Problems 4 to 6</li>
+            <li>Section C intro, then Problem 7</li>
+            <li>"Export as PDF and submit" closer</li>
+          </ol>
+        </div>
+        <div class="col house">
+          <h4>House structure (same content)</h4>
+          <ol>
+            <li class="strike">Moves to the assignment page</li>
+            <li class="strike">Moves to the assignment page</li>
+            <li class="strike">Cut: lead with the scenario instead</li>
+            <li>Shared scenario + table</li>
+            <li>Applications: Problems 1 to 3 (open with a one-line gimme that rewards watching the MRU video)</li>
+            <li>Applications continued: 4 to 6</li>
+            <li>Long answer: the rebuttal (Problem 7)</li>
+            <li class="strike">Moves to the assignment page</li>
+          </ol>
+        </div>
+      </div>
+      <p class="note" style="margin-top:14px">Roughly your whole first page is wrapper content. None of it is wrong, it just lives somewhere else in the Rize model. That is a system fact, not something you could infer from the document, so it is the most useful single thing to know.</p>
+    </div>
+  </section>
+
+  <section id="feedback">
+    <h2>Notes on the set</h2>
+    <p class="sub">Expand any section. Leading with the good stuff because there is a lot of it.</p>
+
+    <details class="fb" open>
+      <summary><span class="tag win">Strong</span> What is already working <span class="chev" aria-hidden="true">›</span></summary>
+      <div class="body">
+        <ul class="clean">
+          <li><strong>The economics is correct.</strong> Verified every figure: the opportunity costs, the 4-to-6 terms-of-trade range, the 60-autos and 120-lbs specialization output, and all three multiple-choice keys (6a is B, 6b is A, 6c is C, each with exactly one correct option). The 6(c) consumption point really does land outside the autarky frontier, so the gains-from-trade payoff works.</li>
+          <li><strong>Concrete anchors.</strong> US and Mexico, autos and avocados. Named and recognizable, not "Country A and widgets." This is exactly the calibration Samuel pushes for.</li>
+          <li><strong>One shared scenario across the set.</strong> The student learns one table and reasons from it seven times. Clean and low-load.</li>
+          <li><strong>The rebuttal (Problem 7) is genuinely excellent.</strong> Concede the premise, name the missing concept, force a specific number, say who is helped. The line "tell the reader exactly what number they should compute" is the kind of prompt design that makes a strong set.</li>
+          <li><strong>Accessibility done right.</strong> Every multi-part item is on its own line, options stacked. That is the standard, and you hit it without being told.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="fb">
+      <summary><span class="tag conv">Convention</span> Rize house moves to pick up <span class="chev" aria-hidden="true">›</span></summary>
+      <div class="body">
+        <ul class="clean">
+          <li><strong>PS document holds problems only.</strong> The instructions box, methodology explainer, and submit steps move to the assignment page in the LMS. The document opens at the first section heading. See the structural diff above.</li>
+          <li><strong>Lead with the scenario, not the method.</strong> House order puts the concrete problem first and lets the opportunity-cost move fall out of solving it, rather than announcing the method up front.</li>
+          <li><strong>Make resource references live links.</strong> Right now only the top MRU link is clickable. Each "Resource:" mention should be a linked, italicized video title so the student is one click away.</li>
+          <li><strong>Open Applications with a "gimme."</strong> A short video-recall item ("which two goods does the narrator use, and what concept does the example show?") warms the student up and confirms they watched the assigned video.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="fb">
+      <summary><span class="tag voice">Voice</span> Small polish for the house voice <span class="chev" aria-hidden="true">›</span></summary>
+      <div class="body">
+        <ul class="clean">
+          <li><strong>Em-dashes.</strong> A few are in there, including inside the instructions and the Problem 7 quote. Rize student copy uses colons, periods, or parentheses instead. (The checker below catches these.)</li>
+          <li><strong>Trim the writerly meta.</strong> Phrases like "the discipline's threshold move," "becomes navigable," and "the core move" can come out. The house voice is plain: think Strunk and White meets an economist teaching high schoolers.</li>
+          <li><strong>Drop the section intros.</strong> "This section practices the core move" is narration the student skims past. Let the heading and the first problem do the work.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="fb">
+      <summary><span class="tag next">Next step</span> Worth building when you are ready <span class="chev" aria-hidden="true">›</span></summary>
+      <div class="body">
+        <ul class="clean">
+          <li><strong>An answer key and rubric.</strong> Not a gap, just the next thing to build. Rize sets pair each problem with a hidden model answer, the rubric key points, and per-part grading notes so any instructor grades it the same way. Easiest to write each one as you write the problem rather than at the end.</li>
+          <li><strong>A Bonus or Honors fence.</strong> Your Problem 5(b) is a great stretch item. Marking the open-ended version "optional, heavier lift, same concept" keeps it from reading as mandatory for the bottom-quartile student.</li>
+        </ul>
+        <p class="note">If it helps, Claude Code can draft a first-pass answer key from the problems themselves, then you review and adjust. That is a good next session.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="voice">
+    <h2>A tiny house-voice checker</h2>
+    <p class="sub">A toy version of the kind of automation that runs on every set before it ships. Paste any prompt text and it flags em-dashes and a couple of phrases the house voice avoids. The box starts with a line from your instructions.</p>
+    <div class="card">
+      <label for="voiceIn">Text to check</label>
+      <textarea id="voiceIn" aria-describedby="voiceHelp">Show your work for all numerical calculations — final answers without supporting work do not earn full credit.</textarea>
+      <p id="voiceHelp" class="note">Checks run as you type.</p>
+      <div class="checker-out" id="voiceOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Built with Claude Code as a coaching demo for the Rize course-dev workflow. Interactive, self-contained, and built to WCAG 2.2 AA. The economics figures were verified before publishing.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var ids=["usAuto","usAvo","mxAuto","mxAvo","hours"];
+  var el={};
+  ids.forEach(function(i){el[i]=document.getElementById(i);});
+
+  function fmt(x){
+    if(!isFinite(x))return "–";
+    var r=Math.round(x*100)/100;
+    return (r===Math.round(r))? String(r) : r.toFixed(2);
+  }
+  function num(node){var v=parseFloat(node.value); return (isFinite(v)&&v>0)?v:NaN;}
+
+  function compute(){
+    var usA=num(el.usAuto), usV=num(el.usAvo), mxA=num(el.mxAuto), mxV=num(el.mxAvo), H=num(el.hours);
+    var bad = [usA,usV,mxA,mxV,H].some(function(v){return isNaN(v);});
+
+    // opportunity costs
+    var ocUSauto=usA/usV, ocUSavo=usV/usA, ocMXauto=mxA/mxV, ocMXavo=mxV/mxA;
+    document.getElementById("ocUSauto").textContent = bad?"–":fmt(ocUSauto);
+    document.getElementById("ocUSavo").textContent  = bad?"–":fmt(ocUSavo);
+    document.getElementById("ocMXauto").textContent = bad?"–":fmt(ocMXauto);
+    document.getElementById("ocMXavo").textContent  = bad?"–":fmt(ocMXavo);
+
+    var verdict=document.getElementById("verdict");
+    if(bad){
+      verdict.innerHTML="<p>Enter a positive number in every field to see the verdict.</p>";
+      draw(NaN,NaN,NaN,NaN,NaN);
+      document.getElementById("ppfSR").textContent="Chart unavailable until all inputs are positive numbers.";
+      return;
+    }
+
+    // absolute advantage
+    var absAuto = usA<mxA?"US":(mxA<usA?"Mexico":"tie");
+    var absAvo  = usV<mxV?"US":(mxV<usV?"Mexico":"tie");
+
+    // comparative advantage: lower opp cost of that good
+    var caAuto, caAvo, html="";
+    if(Math.abs(ocUSauto-ocMXauto)<1e-9){
+      html+="<p><strong>Opportunity costs are identical.</strong> Neither country has a comparative advantage, so there are no gains from trade. (This is the edge case your Problem 9 hints at.)</p>";
+      draw(usA,usV,mxA,mxV,H);
+      setSR(usA,usV,mxA,mxV,H);
+      verdict.innerHTML=html; return;
+    }
+    caAuto = ocUSauto<ocMXauto?"US":"Mexico";
+    caAvo  = ocUSavo<ocMXavo?"US":"Mexico";
+
+    // terms of trade range, in avocados per auto
+    var lo=Math.min(ocUSauto,ocMXauto), hi=Math.max(ocUSauto,ocMXauto);
+
+    // specialization output
+    var caAutoCountry = caAuto;
+    var autoMaker = caAuto==="US"? {n:"US",h:usA}:{n:"Mexico",h:mxA};
+    var avoMaker  = caAvo==="US"? {n:"US",h:usV}:{n:"Mexico",h:mxV};
+    var autosOut = H/autoMaker.h, avoOut=H/avoMaker.h;
+
+    function pill(c){return c==="US"?'<span class="pill us">US</span>':'<span class="pill mx">Mexico</span>';}
+
+    html+="<p><strong>Absolute advantage:</strong> autos &rarr; "+(absAuto==="tie"?"tie":pill(absAuto))+", avocados &rarr; "+(absAvo==="tie"?"tie":pill(absAvo))+".</p>";
+    html+="<p><strong>Comparative advantage:</strong> autos &rarr; "+pill(caAuto)+", avocados &rarr; "+pill(caAvo)+". Each country should specialize where its opportunity cost is lower.</p>";
+    html+="<p><strong>Terms of trade:</strong> both countries gain at any price between <span class='result-num'>"+fmt(lo)+"</span> and <span class='result-num'>"+fmt(hi)+"</span> lb of avocados per auto.</p>";
+    html+="<p><strong>Full specialization:</strong> "+pill(autoMaker.n)+" makes <span class='result-num'>"+fmt(autosOut)+"</span> autos; "+pill(avoMaker.n)+" makes <span class='result-num'>"+fmt(avoOut)+"</span> lb of avocados.</p>";
+    if(absAuto==="US"&&absAvo==="US"){
+      html+="<p class='note'>Note the teaching payoff: the US is more productive at <em>both</em> goods, yet trade still helps both countries. That is the exact misreading your Problem 7 rebuttal targets.</p>";
+    }
+    verdict.innerHTML=html;
+
+    draw(usA,usV,mxA,mxV,H);
+    setSR(usA,usV,mxA,mxV,H);
+  }
+
+  function setSR(usA,usV,mxA,mxV,H){
+    var sr=document.getElementById("ppfSR");
+    var usX=H/usA, usY=H/usV, mxX=H/mxA, mxY=H/mxV;
+    sr.textContent="US production possibility frontier runs from "+fmt(usX)+" autos and zero avocados to zero autos and "+fmt(usY)+
+      " pounds of avocados. Mexico's runs from "+fmt(mxX)+" autos and zero avocados to zero autos and "+fmt(mxY)+
+      " pounds of avocados. Each is a straight line; a steeper line means a higher opportunity cost of autos.";
+  }
+
+  var cv=document.getElementById("ppf"), ctx=cv.getContext("2d");
+  function draw(usA,usV,mxA,mxV,H){
+    var W=cv.width, Hh=cv.height, padL=64, padB=52, padT=24, padR=20;
+    ctx.clearRect(0,0,W,Hh);
+    if([usA,usV,mxA,mxV,H].some(function(v){return isNaN(v);})) return;
+    var usX=H/usA, usY=H/usV, mxX=H/mxA, mxY=H/mxV;
+    var maxX=Math.max(usX,mxX)*1.08, maxY=Math.max(usY,mxY)*1.08;
+    var x0=padL, y0=Hh-padB, x1=W-padR, y1=padT;
+    function px(x){return x0+(x/maxX)*(x1-x0);}
+    function py(y){return y0-(y/maxY)*(y0-y1);}
+
+    // axes
+    ctx.strokeStyle="#9c968a"; ctx.lineWidth=1.5; ctx.beginPath();
+    ctx.moveTo(x0,y1); ctx.lineTo(x0,y0); ctx.lineTo(x1,y0); ctx.stroke();
+    ctx.fillStyle="#57534e"; ctx.font="13px -apple-system,Segoe UI,Roboto,sans-serif";
+    ctx.textAlign="center";
+    ctx.fillText("Autos", (x0+x1)/2, Hh-14);
+    ctx.save(); ctx.translate(18,(y0+y1)/2); ctx.rotate(-Math.PI/2);
+    ctx.fillText("Pounds of avocados",0,0); ctx.restore();
+
+    function line(ux,uy,color,dash,label){
+      ctx.strokeStyle=color; ctx.lineWidth=3; ctx.setLineDash(dash);
+      ctx.beginPath(); ctx.moveTo(px(ux),py(0)); ctx.lineTo(px(0),py(uy)); ctx.stroke();
+      ctx.setLineDash([]);
+      // endpoint dots
+      ctx.fillStyle=color;
+      ctx.beginPath(); ctx.arc(px(ux),py(0),4,0,7); ctx.fill();
+      ctx.beginPath(); ctx.arc(px(0),py(uy),4,0,7); ctx.fill();
+      // labels
+      ctx.textAlign="left"; ctx.font="12px -apple-system,Segoe UI,Roboto,sans-serif";
+      ctx.fillText(label+" ("+fmt(ux)+", "+fmt(uy)+")", px(0)+8, py(uy)-6);
+    }
+    line(usX,usY,"#1d4ed8",[],"US");
+    line(mxX,mxY,"#9a3412",[8,6],"Mexico");
+  }
+
+  ids.forEach(function(i){el[i].addEventListener("input",compute);});
+  compute();
+
+  // voice checker
+  var vin=document.getElementById("voiceIn"), vout=document.getElementById("voiceOut");
+  var phrases=["the discipline's","threshold move","becomes navigable","load-bearing","click here","read more","the core move"];
+  function checkVoice(){
+    var t=vin.value, out=[], lower=t.toLowerCase();
+    if(t.indexOf("—")>-1) out.push("Em-dash found. Replace with a colon, period, or parentheses.");
+    if(/ - /.test(t)) out.push("A spaced hyphen is being used like a dash. Use a colon or period.");
+    phrases.forEach(function(p){ if(lower.indexOf(p)>-1) out.push("Phrase to reconsider: “"+p+"” reads as writerly meta; plainer is better."); });
+    if(/it's not .*\bit's\b/i.test(t)) out.push("“It's not X, it's Y” construction. Rephrase directly.");
+    if(out.length===0){
+      vout.innerHTML='<div class="ok">Clean. No em-dashes or flagged phrases.</div>';
+    } else {
+      vout.innerHTML=out.map(function(m){return '<div class="flag">'+m+'</div>';}).join("");
+    }
+  }
+  vin.addEventListener("input",checkVoice);
+  checkVoice();
+})();
+</script>
+</body>
+</html>
